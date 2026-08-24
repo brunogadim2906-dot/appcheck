@@ -6,9 +6,43 @@ App iOS de checklists e lembretes rápidos.
 - **Parte 2** — lembretes rápidos com notificações locais.
 - **Parte 3** — organizador de gastos com divisão entre pessoas e PDF por pessoa.
 
-Visual propositalmente **monocromático** (preto e branco / tons de cinza do
-sistema), já que ainda não existe identidade visual. Tudo usa cores semânticas
-do iOS, então light e dark mode funcionam sem ajuste.
+## Identidade visual (temporária)
+
+A marca é o lime **`#A7F176`** — o verde do rebrand da Affinity. A regra que
+segura tudo: **lime é superfície, não é texto**. Ele entra como bloco de cor
+com texto escuro por cima (botões, chips ativos, caixas marcadas, barras de
+progresso, avatares). Onde o acento precisa virar texto ou ícone sobre fundo
+claro, entra o verde profundo `#3A7317`, que passa em contraste.
+
+| Token | Claro | Escuro | Uso |
+| --- | --- | --- | --- |
+| `brand` | `#A7F176` | `#A7F176` | superfícies da marca |
+| `onBrand` | `#12200B` | `#12200B` | texto/ícone em cima do lime |
+| `brandSoft` | `#EEFBE1` | lime 15% | chips, badges, seleção |
+| `deep` | `#3A7317` | `#B6F58C` | texto e ícones de ação |
+| `ink` | `#131A11` | `#F0F4EC` | texto principal |
+| `inkSoft` | `#5E6B58` | `#9AA894` | texto secundário |
+| `ground` | `#F4F6F1` | `#0C110A` | fundo |
+| `card` | `#FFFFFF` | `#161C13` | cartões |
+| `danger` | `#CE3B2E` | `#FF7264` | atraso, exclusão |
+
+Os neutros têm um viés verde de propósito — cinza puro ao lado do lime fica
+sujo. Vermelho aparece só como estado semântico (atraso, excluir), nunca
+como acento.
+
+**Tipografia**: no app nativo, SF Pro **Rounded** (`.fontDesign(.rounded)`) —
+amigável sem ser infantil, e é a fonte do sistema, então não pesa nada. Na
+versão web, **Plus Jakarta Sans**, que tem a mesma temperatura.
+
+**Forma**: cartões com raio 20, controles 14, botões e chips em cápsula.
+Nada de canto vivo.
+
+**Movimento**: `easeOut .28s` para mudança de estado; mola com leve overshoot
+(`response .34 / damping .58`) para o "pop" de marcar item; anéis e barras de
+progresso animam o valor. Tudo respeita "reduzir movimento".
+
+Todos os tokens vivem em `AppCheck/Support/Theme.swift` — trocar a identidade
+depois é mexer só nesse arquivo.
 
 ## Como abrir
 

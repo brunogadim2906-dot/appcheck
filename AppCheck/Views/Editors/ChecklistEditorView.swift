@@ -81,7 +81,7 @@ struct ChecklistEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.ink)
+        .tint(Theme.deep)
     }
 
     private func load() {

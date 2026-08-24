@@ -99,7 +99,7 @@ struct ReminderEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.ink)
+        .tint(Theme.deep)
     }
 
     // MARK: - Atalhos de horário

@@ -83,9 +83,7 @@ struct ExpenseEditorView: View {
                             toggle(person)
                         } label: {
                             HStack(spacing: Theme.spacing) {
-                                Image(systemName: selectedIDs.contains(person.id) ? "checkmark.square.fill" : "square")
-                                    .font(.title3)
-                                    .foregroundStyle(Theme.ink)
+                                CheckMark(isOn: selectedIDs.contains(person.id), size: 24)
                                 Text(person.displayName)
                                     .foregroundStyle(Theme.ink)
                                 Spacer()
@@ -119,7 +117,7 @@ struct ExpenseEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.ink)
+        .tint(Theme.deep)
     }
 
     private var splitFooter: String {

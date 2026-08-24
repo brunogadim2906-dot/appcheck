@@ -195,10 +195,11 @@ struct ExpenseGroupDetailView: View {
                     if person.isMe {
                         Text("organizador")
                             .font(.caption2)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.25), lineWidth: 1))
-                            .foregroundStyle(Theme.inkSoft)
+                            .fontWeight(.bold)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Theme.brandSoft, in: Capsule())
+                            .foregroundStyle(Theme.deep)
                     }
                 }
                 Text(shareDescription(person))
@@ -224,10 +225,10 @@ struct ExpenseGroupDetailView: View {
     private func avatar(_ person: Person) -> some View {
         Text(person.initials)
             .font(.caption)
-            .fontWeight(.semibold)
-            .foregroundStyle(Color(uiColor: .systemBackground))
-            .frame(width: 34, height: 34)
-            .background(Circle().fill(Theme.ink))
+            .fontWeight(.bold)
+            .foregroundStyle(Theme.onBrand)
+            .frame(width: 40, height: 40)
+            .background(Theme.brand, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     private func shareDescription(_ person: Person) -> String {

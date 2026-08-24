@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Badge compacto de prazo. Atraso vira badge preenchido (sem uso de cor).
+/// Badge compacto de prazo. A urgência vira cor de fundo (lime para "está
+/// chegando", vermelho suave para atraso) em vez de peso de fonte.
 struct ScheduleBadge: View {
     let summary: ScheduleSummary
 
@@ -8,34 +9,24 @@ struct ScheduleBadge: View {
         if summary.isEmpty {
             EmptyView()
         } else {
-            HStack(spacing: 4) {
+            HStack(spacing: 5) {
                 Image(systemName: summary.urgency.iconName)
-                    .imageScale(.small)
+                    .font(.system(size: 10, weight: .semibold))
                 Text(summary.text)
             }
             .font(.caption)
-            .fontWeight(summary.urgency.isEmphasized ? .semibold : .regular)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .foregroundStyle(summary.urgency.isEmphasized ? Color(uiColor: .systemBackground) : Theme.inkSoft)
-            .background {
-                Capsule()
-                    .fill(summary.urgency.isEmphasized ? Theme.ink : Color.clear)
-            }
-            .overlay {
-                Capsule()
-                    .strokeBorder(
-                        summary.urgency.isEmphasized ? Color.clear : Theme.ink.opacity(0.25),
-                        lineWidth: 1
-                    )
-            }
+            .fontWeight(summary.urgency.isEmphasized ? .bold : .semibold)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 4)
+            .foregroundStyle(summary.urgency.foreground)
+            .background(summary.urgency.background, in: Capsule())
             .accessibilityLabel("Prazo: \(summary.text)")
         }
     }
 }
 
 #Preview {
-    VStack(alignment: .leading, spacing: 8) {
+    VStack(alignment: .leading, spacing: 10) {
         ScheduleBadge(summary: ScheduleSummary(text: "Atrasado 2 dias · 12/03", urgency: .late))
         ScheduleBadge(summary: ScheduleSummary(text: "Vence hoje", urgency: .attention))
         ScheduleBadge(summary: ScheduleSummary(text: "Até 30/09", urgency: .neutral))

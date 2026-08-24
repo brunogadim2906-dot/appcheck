@@ -9,21 +9,17 @@ struct ReminderRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: Theme.spacing) {
             Button(action: onToggle) {
-                Image(systemName: reminder.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(reminder.isCompleted ? Theme.ink : Theme.inkSoft)
-                    .frame(width: 26, height: 26)
-                    .contentTransition(.symbolEffect(.replace))
+                CheckMark(isOn: reminder.isCompleted, shape: .circle, size: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle(scale: 0.85))
             .accessibilityLabel(reminder.isCompleted ? "Reabrir \(reminder.displayTitle)" : "Concluir \(reminder.displayTitle)")
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(reminder.displayTitle)
                     .font(.body)
                     .fontWeight(.medium)
-                    .strikethrough(reminder.isCompleted, color: Theme.inkSoft)
-                    .foregroundStyle(reminder.isCompleted ? Theme.inkSoft : Theme.ink)
+                    .strikethrough(reminder.isCompleted, color: Theme.inkFaint)
+                    .foregroundStyle(reminder.isCompleted ? Theme.inkFaint : Theme.ink)
 
                 HStack(spacing: 8) {
                     ScheduleBadge(summary: reminder.timing(now: now))

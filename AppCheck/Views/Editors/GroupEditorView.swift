@@ -61,7 +61,7 @@ struct GroupEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.ink)
+        .tint(Theme.deep)
         .presentationDetents([.medium])
     }
 

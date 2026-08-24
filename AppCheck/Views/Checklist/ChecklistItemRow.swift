@@ -8,20 +8,17 @@ struct ChecklistItemRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: Theme.spacing) {
             Button(action: onToggle) {
-                Image(systemName: item.isDone ? "checkmark.square.fill" : "square")
-                    .font(.title3)
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: 26, height: 26)
-                    .contentTransition(.symbolEffect(.replace))
+                CheckMark(isOn: item.isDone, size: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle(scale: 0.85))
             .accessibilityLabel(item.isDone ? "Desmarcar \(item.displayTitle)" : "Marcar \(item.displayTitle)")
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(item.displayTitle)
                     .font(.body)
-                    .strikethrough(item.isDone, color: Theme.inkSoft)
-                    .foregroundStyle(item.isDone ? Theme.inkSoft : Theme.ink)
+                    .fontWeight(item.isDone ? .medium : .semibold)
+                    .strikethrough(item.isDone, color: Theme.inkFaint)
+                    .foregroundStyle(item.isDone ? Theme.inkFaint : Theme.ink)
                     .multilineTextAlignment(.leading)
 
                 ScheduleBadge(summary: item.scheduleSummary)

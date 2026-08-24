@@ -8,24 +8,33 @@ struct EmptyStateView: View {
     var action: (() -> Void)?
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 11) {
             Image(systemName: icon)
-                .font(.system(size: 34, weight: .light))
-                .foregroundStyle(Theme.inkSoft)
+                .font(.system(size: 42, weight: .light))
+                .foregroundStyle(Theme.brand)
             Text(title)
                 .font(.headline)
+                .fontWeight(.bold)
             Text(message)
                 .font(.subheadline)
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .buttonStyle(.bordered)
-                    .padding(.top, 4)
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Theme.onBrand)
+                        .padding(.horizontal, 22)
+                        .padding(.vertical, 11)
+                        .background(Theme.brand, in: Capsule())
+                }
+                .buttonStyle(PressableStyle())
+                .padding(.top, 6)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 28)
+        .padding(.vertical, 34)
     }
 }
 
