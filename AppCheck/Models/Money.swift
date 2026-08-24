@@ -18,7 +18,7 @@ enum Money {
     }
 
     static func cents(_ value: Decimal) -> Int {
-        let scaled = (value * 100) as NSDecimalNumber
+        let scaled = NSDecimalNumber(decimal: value * 100)
         return Int(scaled.doubleValue.rounded())
     }
 
