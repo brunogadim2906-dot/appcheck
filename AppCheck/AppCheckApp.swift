@@ -3,6 +3,8 @@ import SwiftData
 
 @main
 struct AppCheckApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -15,7 +17,8 @@ enum AppModelContainer {
     static let schema = Schema([
         ChecklistGroup.self,
         Checklist.self,
-        ChecklistItem.self
+        ChecklistItem.self,
+        Reminder.self
     ])
 
     static let shared: ModelContainer = {
