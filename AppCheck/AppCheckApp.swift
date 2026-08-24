@@ -18,7 +18,10 @@ enum AppModelContainer {
         ChecklistGroup.self,
         Checklist.self,
         ChecklistItem.self,
-        Reminder.self
+        Reminder.self,
+        ExpenseGroup.self,
+        Person.self,
+        Expense.self
     ])
 
     static let shared: ModelContainer = {

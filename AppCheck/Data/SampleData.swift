@@ -42,7 +42,47 @@ enum SampleData {
         context.insert(semana)
         insertItems(["Ketchup", "Arroz", "Carne", "Café", "Detergente"], in: semana, context: context)
 
+        seedExpenses(in: context)
+
         try? context.save()
+    }
+
+    /// Grupo de gastos de exemplo — o cenário da viagem para a praia.
+    private static func seedExpenses(in context: ModelContext) {
+        let group = ExpenseGroup(name: "Praia — Ano Novo", sortIndex: 0)
+        context.insert(group)
+
+        let names = [("Você", true), ("João", false), ("Daniela", false), ("Cláudio", false), ("Marina", false)]
+        var people: [String: Person] = [:]
+        for (index, entry) in names.enumerated() {
+            let person = Person(name: entry.0, sortIndex: index, isMe: entry.1)
+            person.group = group
+            context.insert(person)
+            people[entry.0] = person
+        }
+
+        func add(_ title: String, _ cents: Int, paidBy: String, participants: [String], daysAgo: Int) {
+            let date = Calendar.current.date(byAdding: .day, value: -daysAgo, to: .now) ?? .now
+            let expense = Expense(
+                title: title,
+                amountCents: cents,
+                date: date,
+                paidBy: people[paidBy],
+                participants: participants.compactMap { people[$0] }
+            )
+            expense.group = group
+            context.insert(expense)
+        }
+
+        // Marina fica de fora do churrasco: alguém do grupo pode não entrar no gasto.
+        add("Carnes pro churrasco", 20_000, paidBy: "Você",
+            participants: ["Você", "João", "Daniela", "Cláudio"], daysAgo: 2)
+        add("Aluguel da casa", 120_000, paidBy: "Daniela",
+            participants: ["Você", "João", "Daniela", "Cláudio", "Marina"], daysAgo: 3)
+        add("Bebidas", 18_000, paidBy: "João",
+            participants: ["Você", "João", "Marina"], daysAgo: 2)
+        add("Gasolina", 26_000, paidBy: "Você",
+            participants: ["Você", "Cláudio"], daysAgo: 3)
     }
 
     private static func insertItems(_ titles: [String], in checklist: Checklist, context: ModelContext) {

@@ -20,6 +20,13 @@ struct RootView: View {
             .tabItem {
                 Label("Lembretes", systemImage: "bell")
             }
+
+            NavigationStack {
+                ExpenseGroupsView()
+            }
+            .tabItem {
+                Label("Gastos", systemImage: "dollarsign.circle")
+            }
         }
         .tint(Theme.ink)
         .task {

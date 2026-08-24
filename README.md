@@ -4,6 +4,7 @@ App iOS de checklists e lembretes rápidos.
 
 - **Parte 1** — checklists, grupos, drag n' drop, percentual de conclusão e prazos.
 - **Parte 2** — lembretes rápidos com notificações locais.
+- **Parte 3** — organizador de gastos com divisão entre pessoas e PDF por pessoa.
 
 Visual propositalmente **monocromático** (preto e branco / tons de cinza do
 sistema), já que ainda não existe identidade visual. Tudo usa cores semânticas
@@ -23,7 +24,7 @@ No primeiro uso o app cria checklists de exemplo ("Casa" e "Compras no
 mercado") para não abrir vazio. Lembretes não são criados de exemplo — eles
 agendariam notificações que o usuário não pediu.
 
-O app tem duas abas: **Listas** e **Lembretes**.
+O app tem três abas: **Listas**, **Lembretes** e **Gastos**.
 
 ## O que já está implementado
 
@@ -83,6 +84,33 @@ Cada lembrete gera até três avisos locais:
 - Na abertura, o app reagenda o que está pendente (cobre restauração de backup
   ou permissão concedida depois).
 
+### Organizador de gastos
+- **Grupos de gastos** ("Praia — Ano Novo"): criar, editar, reordenar e excluir.
+- **Pessoas** são só nomes dentro do grupo — sem conta, sem convite, sem e-mail.
+  A folha de adicionar continua aberta ao dar "return", para cadastrar vários
+  nomes seguidos. Uma delas pode ser marcada como "sou eu".
+- **Gastos** com descrição, valor, data, quem pagou e **quem racha**. Quem está
+  no grupo mas fora da lista de participantes não paga nada — é o caso da Marina
+  no exemplo do churrasco.
+- A divisão é igual entre os participantes, e a **sobra de centavos** vai para os
+  primeiros da lista, então a soma das partes sempre bate com o total
+  (R$ 100,00 ÷ 3 = 33,34 + 33,33 + 33,33).
+- Valores são guardados em **centavos (Int)**, nunca em `Double`.
+- Aba **Resumo**: total do grupo, saldo de cada pessoa (o que pagou menos o que
+  lhe cabe) e um **acerto sugerido** — quem paga quanto para quem, no menor
+  número de repasses.
+
+### Lista de gastos por pessoa (PDF)
+- Botão em cada pessoa gera a "lista dos seus gastos", que explica cada valor:
+
+  > **Carnes pro churrasco** — R$ 50,00
+  > R$ 200,00 ÷ 4 pessoas (Você, João, Daniela, Cláudio) = R$ 50,00
+  > 12 de jan. de 2026 · pago por Você
+
+- A tela mostra exatamente o que vai para o papel; o PDF é A4 preto e branco,
+  desenhado com `UIGraphicsPDFRenderer`, e sai pela folha de compartilhamento
+  do iOS (`ShareLink`).
+
 ### Datas
 - Tanto a checklist quanto cada item aceitam **prazo final** e/ou **data de
   início**. Só o prazo = data limite; os dois = período.
@@ -100,17 +128,24 @@ AppCheck/
 │   ├── ChecklistGroup.swift   # grupo + progresso agregado
 │   ├── ChecklistItem.swift    # item
 │   ├── Reminder.swift         # lembrete + formatação de horário
+│   ├── Money.swift            # centavos, formatação e divisão com sobra
+│   ├── ExpenseGroup.swift     # grupo de gastos + saldos
+│   ├── Person.swift           # pessoa dentro do grupo
+│   ├── Expense.swift          # gasto + divisão entre participantes
+│   ├── Statement.swift        # lista por pessoa + acerto sugerido
 │   ├── Orderable.swift        # helpers de reordenação (sortIndex)
 │   └── Schedule.swift         # formatação e estado dos prazos
 ├── Data/SampleData.swift      # conteúdo de exemplo do primeiro uso
 ├── Support/
 │   ├── Theme.swift            # tokens visuais monocromáticos
+│   ├── StatementPDF.swift     # desenho do PDF em A4
 │   └── Notifications/         # agendamento e ações das notificações
 └── Views/
     ├── RootView.swift         # abas Listas / Lembretes
     ├── Home/                  # lista de grupos e checklists
     ├── Checklist/             # detalhe da checklist
     ├── Reminders/             # lembretes + compositor rápido
+    ├── Expenses/              # grupos, gastos, pessoas e a lista por pessoa
     ├── Editors/               # sheets de criação/edição
     ├── Groups/                # gerenciamento de grupos
     └── Components/            # anel, barra, badge de prazo, editor de datas
@@ -134,10 +169,19 @@ Persistência: **SwiftData** (iOS 17+), banco local no dispositivo.
   funcionam bem separadas.
 - O aviso "É hoje às xx:xx" sai às 8h. Se o lembrete for antes das 8h30, esse
   aviso é pulado (não faz sentido avisar quase em cima da hora).
+- Gasto divide **igual** entre os participantes. Divisão por peso, porcentagem
+  ou valor exato por pessoa não entrou nesta parte — o campo "quem racha" já
+  cobre o caso do escopo.
+- Registrar **quem pagou** é opcional, mas é o que permite o saldo e o acerto.
+  Sem isso a lista da pessoa mostra só quanto lhe cabe.
+- Excluir uma pessoa a remove dos gastos em que ela entrava, e as divisões
+  recalculam sozinhas — o valor por cabeça dos outros sobe.
 
 ## Fora deste escopo (próximas partes)
 
 - Lembretes recorrentes (todo dia, toda segunda) e som/tom customizado.
+- Divisão de gasto por peso/porcentagem e marcar repasse como pago.
+- Moeda fixa na do aparelho — sem conversão nem multimoeda.
 - Notificação para prazos de checklist e de item — hoje só lembretes notificam.
 - Busca, filtros e ordenação automática (por prazo, por pendentes).
 - Itens recorrentes, subitens, anexos.
