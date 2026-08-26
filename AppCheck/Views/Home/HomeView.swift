@@ -43,6 +43,7 @@ struct HomeView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .paperList()
         .navigationTitle("Minhas listas")
         .navigationBarTitleDisplayMode(.large)
         .toolbar { toolbarContent }
@@ -127,29 +128,27 @@ struct HomeView: View {
                 applyMove(lists, from: source, to: destination)
             }
         } header: {
-            Text("Sem grupo")
-                .font(.subheadline)
-                .fontWeight(.semibold)
-                .foregroundStyle(Theme.ink)
+            SectionLabel("Sem grupo")
         }
         .textCase(nil)
     }
 
     private func groupHeader(_ group: ChecklistGroup) -> some View {
-        HStack(spacing: 8) {
-            Text(group.name)
-                .font(.subheadline)
-                .fontWeight(.semibold)
-                .foregroundStyle(Theme.ink)
+        HStack(spacing: 10) {
+            Text(group.name.uppercased())
+                .font(AppFont.mono(10.5, weight: .medium))
+                .tracking(1.8)
+                .foregroundStyle(Theme.inkSoft)
 
-            Spacer(minLength: 4)
+            Rectangle()
+                .fill(Theme.rule)
+                .frame(height: 1)
 
             if group.totalItemCount > 0 {
                 Text("\(group.progressPercent)%")
-                    .font(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.inkSoft)
-                ProgressRing(progress: group.progress, size: 16, lineWidth: 2, showsLabel: false)
+                    .font(AppFont.mono(11, weight: .medium))
+                    .foregroundStyle(Theme.ink)
+                ProgressRing(progress: group.progress, size: 16, lineWidth: 2.5, showsLabel: false)
             }
 
             Menu {
@@ -176,7 +175,7 @@ struct HomeView: View {
             }
             .accessibilityLabel("Opções do grupo \(group.name)")
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 3)
     }
 
     @ViewBuilder

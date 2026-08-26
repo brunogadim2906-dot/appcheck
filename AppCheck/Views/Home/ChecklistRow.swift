@@ -8,15 +8,13 @@ struct ChecklistRow: View {
         HStack(spacing: Theme.spacing) {
             VStack(alignment: .leading, spacing: 5) {
                 Text(checklist.displayTitle)
-                    .font(.body)
-                    .fontWeight(.medium)
+                    .font(AppFont.ui(16.5, weight: .bold))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(2)
 
                 HStack(spacing: 8) {
                     Text(checklist.progressDescription)
-                        .font(.caption)
-                        .monospacedDigit()
+                        .font(AppFont.mono(11))
                         .foregroundStyle(Theme.inkSoft)
 
                     ScheduleBadge(summary: checklist.scheduleSummary)

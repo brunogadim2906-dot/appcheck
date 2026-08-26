@@ -28,8 +28,7 @@ struct RootView: View {
                 Label("Gastos", systemImage: "dollarsign.circle")
             }
         }
-        .tint(Theme.deep)
-        .fontDesign(.rounded)
+        .tint(Theme.limeInk)
         .task {
             SampleData.seedIfNeeded(in: context)
             await rescheduleReminders()

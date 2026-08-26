@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Anel de progresso com o percentual no centro. O arco é lime da marca.
+/// Anel de progresso. Traço reto nas pontas — o arco é uma fatia cortada,
+/// não uma gotinha.
 struct ProgressRing: View {
     let progress: Double
-    var size: CGFloat = 42
-    var lineWidth: CGFloat = 3.5
+    var size: CGFloat = 44
+    var lineWidth: CGFloat = 4
     var showsLabel: Bool = true
 
     private var clamped: Double { min(max(progress, 0), 1) }
@@ -12,15 +13,14 @@ struct ProgressRing: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Theme.track, lineWidth: lineWidth)
+                .stroke(Theme.rule, lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: clamped)
-                .stroke(Theme.brand, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .stroke(Theme.lime, style: StrokeStyle(lineWidth: lineWidth, lineCap: .butt))
                 .rotationEffect(.degrees(-90))
             if showsLabel {
                 Text("\(Int((clamped * 100).rounded()))")
-                    .font(.system(size: size * 0.3, weight: .bold, design: .rounded))
-                    .monospacedDigit()
+                    .font(AppFont.mono(size * 0.27, weight: .medium))
                     .foregroundStyle(Theme.ink)
             }
         }

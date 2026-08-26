@@ -15,8 +15,7 @@ struct ChecklistItemRow: View {
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(item.displayTitle)
-                    .font(.body)
-                    .fontWeight(item.isDone ? .medium : .semibold)
+                    .font(AppFont.ui(16, weight: item.isDone ? .semibold : .bold))
                     .strikethrough(item.isDone, color: Theme.inkFaint)
                     .foregroundStyle(item.isDone ? Theme.inkFaint : Theme.ink)
                     .multilineTextAlignment(.leading)

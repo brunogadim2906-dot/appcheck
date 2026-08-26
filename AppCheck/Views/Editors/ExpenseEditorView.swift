@@ -117,7 +117,7 @@ struct ExpenseEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.deep)
+        .tint(Theme.limeInk)
     }
 
     private var splitFooter: String {

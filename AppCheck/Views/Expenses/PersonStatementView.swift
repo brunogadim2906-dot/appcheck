@@ -47,10 +47,7 @@ struct PersonStatementView: View {
                         .monospacedDigit()
                 }
             } header: {
-                Text("Resumo")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(Theme.ink)
+                SectionLabel("Resumo")
             }
             .textCase(nil)
 
@@ -86,10 +83,7 @@ struct PersonStatementView: View {
                     .padding(.vertical, 3)
                 }
             } header: {
-                Text("Gastos")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(Theme.ink)
+                SectionLabel("Gastos")
             }
             .textCase(nil)
 
@@ -113,6 +107,7 @@ struct PersonStatementView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .paperList()
         .navigationTitle("Lista de gastos")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

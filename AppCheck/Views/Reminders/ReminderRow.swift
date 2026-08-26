@@ -16,8 +16,7 @@ struct ReminderRow: View {
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(reminder.displayTitle)
-                    .font(.body)
-                    .fontWeight(.medium)
+                    .font(AppFont.ui(16, weight: .bold))
                     .strikethrough(reminder.isCompleted, color: Theme.inkFaint)
                     .foregroundStyle(reminder.isCompleted ? Theme.inkFaint : Theme.ink)
 
@@ -26,8 +25,8 @@ struct ReminderRow: View {
 
                     if reminder.leadMinutes > 0 && !reminder.isCompleted {
                         Label("avisa \(reminder.leadMinutes) min antes", systemImage: "bell")
-                            .font(.caption2)
-                            .foregroundStyle(Theme.inkSoft)
+                            .font(AppFont.mono(10))
+                            .foregroundStyle(Theme.inkFaint)
                     }
                 }
             }

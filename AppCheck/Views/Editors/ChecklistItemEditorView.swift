@@ -42,7 +42,7 @@ struct ChecklistItemEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.deep)
+        .tint(Theme.limeInk)
     }
 
     private func load() {

@@ -54,14 +54,12 @@ struct ChecklistDetailView: View {
 
                 addItemRow
             } header: {
-                Text("Itens")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(Theme.ink)
+                SectionLabel("Itens")
             }
             .textCase(nil)
         }
         .listStyle(.insetGrouped)
+        .paperList()
         .navigationTitle(checklist.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }

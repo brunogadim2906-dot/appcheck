@@ -76,15 +76,16 @@ struct ExpenseGroupDetailView: View {
     private var expensesList: some View {
         List {
             Section {
-                HStack {
-                    Text("Total do grupo")
-                        .font(.subheadline)
-                    Spacer()
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("TOTAL DO GRUPO")
+                        .font(AppFont.mono(10, weight: .medium))
+                        .tracking(1.8)
+                        .foregroundStyle(Theme.inkSoft)
                     Text(Money.string(group.totalCents))
-                        .font(.headline)
-                        .monospacedDigit()
+                        .font(AppFont.display(34))
+                        .highlighted()
                 }
-                .padding(.vertical, 2)
+                .padding(.vertical, 6)
             }
 
             if group.expenses.isEmpty {
@@ -121,6 +122,7 @@ struct ExpenseGroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .paperList()
     }
 
     // MARK: - Pessoas
@@ -181,6 +183,7 @@ struct ExpenseGroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .paperList()
     }
 
     private func personRow(_ person: Person) -> some View {
@@ -193,13 +196,13 @@ struct ExpenseGroupDetailView: View {
                         .font(.body)
                         .fontWeight(.medium)
                     if person.isMe {
-                        Text("organizador")
-                            .font(.caption2)
-                            .fontWeight(.bold)
+                        Text("organizador".uppercased())
+                            .font(AppFont.mono(9.5, weight: .medium))
+                            .tracking(1)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(Theme.brandSoft, in: Capsule())
-                            .foregroundStyle(Theme.deep)
+                            .background(Theme.lime, in: Capsule())
+                            .foregroundStyle(Theme.onLime)
                     }
                 }
                 Text(shareDescription(person))
@@ -224,11 +227,17 @@ struct ExpenseGroupDetailView: View {
 
     private func avatar(_ person: Person) -> some View {
         Text(person.initials)
-            .font(.caption)
-            .fontWeight(.bold)
-            .foregroundStyle(Theme.onBrand)
-            .frame(width: 40, height: 40)
-            .background(Theme.brand, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .font(AppFont.mono(13, weight: .medium))
+            .foregroundStyle(Theme.onLime)
+            .frame(width: 42, height: 42)
+            .background {
+                UnevenRoundedRectangle(
+                    topLeadingRadius: 16, bottomLeadingRadius: 6,
+                    bottomTrailingRadius: 16, topTrailingRadius: 6,
+                    style: .continuous
+                )
+                .fill(Theme.lime)
+            }
     }
 
     private func shareDescription(_ person: Person) -> String {
@@ -267,10 +276,7 @@ struct ExpenseGroupDetailView: View {
                         }
                     }
                 } header: {
-                    Text("Saldos")
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(Theme.ink)
+                    SectionLabel("Saldos")
                 } footer: {
                     Text("Saldo = o que a pessoa pagou menos o que cabe a ela.")
                 }
@@ -297,10 +303,7 @@ struct ExpenseGroupDetailView: View {
                         }
                     }
                 } header: {
-                    Text("Acerto sugerido")
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(Theme.ink)
+                    SectionLabel("Acerto sugerido")
                 } footer: {
                     Text("Menor número de repasses para zerar todo mundo.")
                 }
@@ -308,6 +311,7 @@ struct ExpenseGroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .paperList()
     }
 
     private func balanceText(_ cents: Int) -> String {

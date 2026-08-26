@@ -65,7 +65,7 @@ struct PersonEditorView: View {
             }
             .onAppear(perform: load)
         }
-        .tint(Theme.deep)
+        .tint(Theme.limeInk)
         .presentationDetents([.medium])
     }
 

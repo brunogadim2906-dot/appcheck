@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Botão-atalho da criação rápida. Preenchido de lime quando é o atalho
-/// preferido (o último usado, que também responde ao "return").
+/// Atalho da criação rápida. Contorno fino quando dorme, bloco de lime
+/// quando é o atalho preferido.
 struct QuickChip: View {
     let label: String
     var icon: String?
@@ -12,28 +12,23 @@ struct QuickChip: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let icon {
-                    Image(systemName: icon).imageScale(.small)
+                    Image(systemName: icon).font(.system(size: 11, weight: .semibold))
                 }
-                Text(label)
+                Text(label.uppercased())
+                    .tracking(0.9)
             }
-            .font(.subheadline)
-            .fontWeight(isPreferred ? .bold : .semibold)
+            .font(AppFont.mono(11.5, weight: .medium))
             .padding(.horizontal, 15)
-            .padding(.vertical, 9)
-            .foregroundStyle(isPreferred ? Theme.onBrand : Theme.ink)
-            .background(isPreferred ? Theme.brand : Theme.surface, in: Capsule())
+            .padding(.vertical, 10)
+            .foregroundStyle(isPreferred ? Theme.onLime : Theme.ink)
+            .background {
+                Capsule()
+                    .fill(isPreferred ? Theme.lime : Color.clear)
+                    .overlay {
+                        Capsule().strokeBorder(isPreferred ? Color.clear : Theme.rule, lineWidth: 1)
+                    }
+            }
         }
         .buttonStyle(PressableStyle())
-    }
-}
-
-/// Feedback de toque: o controle encolhe um pouco enquanto está pressionado.
-struct PressableStyle: ButtonStyle {
-    var scale: CGFloat = 0.93
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? scale : 1)
-            .animation(.easeOut(duration: 0.14), value: configuration.isPressed)
     }
 }

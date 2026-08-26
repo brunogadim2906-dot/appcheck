@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Badge compacto de prazo. A urgência vira cor de fundo (lime para "está
-/// chegando", vermelho suave para atraso) em vez de peso de fonte.
+/// Etiqueta de prazo: mono em caixa alta. O que está chegando vem em bloco
+/// de lime; o que atrasou, em lavagem vermelha.
 struct ScheduleBadge: View {
     let summary: ScheduleSummary
 
@@ -11,13 +11,13 @@ struct ScheduleBadge: View {
         } else {
             HStack(spacing: 5) {
                 Image(systemName: summary.urgency.iconName)
-                    .font(.system(size: 10, weight: .semibold))
-                Text(summary.text)
+                    .font(.system(size: 9.5, weight: .bold))
+                Text(summary.text.uppercased())
+                    .tracking(0.6)
             }
-            .font(.caption)
-            .fontWeight(summary.urgency.isEmphasized ? .bold : .semibold)
+            .font(AppFont.mono(10, weight: .medium))
             .padding(.horizontal, 9)
-            .padding(.vertical, 4)
+            .padding(.vertical, 4.5)
             .foregroundStyle(summary.urgency.foreground)
             .background(summary.urgency.background, in: Capsule())
             .accessibilityLabel("Prazo: \(summary.text)")

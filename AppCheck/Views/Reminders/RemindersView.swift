@@ -109,7 +109,14 @@ struct RemindersView: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 11)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+            .background {
+                RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
+                    .fill(Theme.panel)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
+                            .strokeBorder(Theme.rule, lineWidth: 1)
+                    }
+            }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -174,6 +181,7 @@ struct RemindersView: View {
             section("Concluídos", completed)
         }
         .listStyle(.insetGrouped)
+        .paperList()
     }
 
     @ViewBuilder
@@ -223,10 +231,7 @@ struct RemindersView: View {
                     }
                 }
             } header: {
-                Text(title)
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(Theme.ink)
+                SectionLabel(title)
             }
             .textCase(nil)
         }
@@ -240,8 +245,7 @@ struct RemindersView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Notificações desativadas")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
+                    .font(AppFont.ui(15, weight: .bold))
                 Text("Os lembretes continuam salvos aqui, mas o app não consegue te avisar.")
                     .font(.footnote)
                     .foregroundStyle(Theme.inkSoft)

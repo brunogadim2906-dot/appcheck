@@ -13,7 +13,7 @@ struct CheckMark: View {
         Image(systemName: symbol)
             .font(.system(size: size, weight: .regular))
             .symbolRenderingMode(isOn ? .palette : .monochrome)
-            .foregroundStyle(isOn ? Theme.onBrand : Theme.track, isOn ? Theme.brand : Theme.track)
+            .foregroundStyle(isOn ? Theme.onLime : Theme.rule, isOn ? Theme.lime : Theme.rule)
             .contentTransition(.symbolEffect(.replace))
             .frame(width: size + 4, height: size + 4)
     }

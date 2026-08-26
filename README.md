@@ -8,41 +8,55 @@ App iOS de checklists e lembretes rápidos.
 
 ## Identidade visual (temporária)
 
-A marca é o lime **`#A7F176`** — o verde do rebrand da Affinity. A regra que
-segura tudo: **lime é superfície, não é texto**. Ele entra como bloco de cor
-com texto escuro por cima (botões, chips ativos, caixas marcadas, barras de
-progresso, avatares). Onde o acento precisa virar texto ou ícone sobre fundo
-claro, entra o verde profundo `#3A7317`, que passa em contraste.
+Direção: **marca-texto**. Tinta quase preta sobre papel frio, e o lime
+**`#A7F176`** — o verde do rebrand da Affinity — usado como um marcador que
+passa por cima do que importa. Nada de cor chapada em tela inteira: o lime é
+sempre um **bloco**, e o que está escrito em cima dele é escuro. No tema
+escuro o papel vira noite e o lime ganha permissão de ser texto — é a única
+coisa que brilha ali.
 
 | Token | Claro | Escuro | Uso |
 | --- | --- | --- | --- |
-| `brand` | `#A7F176` | `#A7F176` | superfícies da marca |
-| `onBrand` | `#12200B` | `#12200B` | texto/ícone em cima do lime |
-| `brandSoft` | `#EEFBE1` | lime 15% | chips, badges, seleção |
-| `deep` | `#3A7317` | `#B6F58C` | texto e ícones de ação |
-| `ink` | `#131A11` | `#F0F4EC` | texto principal |
-| `inkSoft` | `#5E6B58` | `#9AA894` | texto secundário |
-| `ground` | `#F4F6F1` | `#0C110A` | fundo |
-| `card` | `#FFFFFF` | `#161C13` | cartões |
-| `danger` | `#CE3B2E` | `#FF7264` | atraso, exclusão |
+| `lime` | `#A7F176` | `#A7F176` | o marcador: blocos, barras, seleção |
+| `onLime` | `#0F150D` | `#0A0E08` | o que se escreve em cima do lime |
+| `limeInk` | `#2E6211` | `#A7F176` | lime como texto e ícone |
+| `limeWash` | `#E8FAD6` | lime 13% | campo em foco |
+| `ground` | `#F1F3EA` | `#0A0E08` | papel |
+| `panel` | `#FFFFFF` | `#121A0F` | cartões e linhas |
+| `ink` | `#0F150D` | `#F0F5EA` | texto |
+| `inkSoft` | `#59634E` | `#9FAC95` | texto secundário |
+| `rule` | `#DCE1D2` | `#232E1E` | fios e trilhos |
+| `danger` | `#C3362A` | `#FF7B69` | atraso e exclusão |
 
-Os neutros têm um viés verde de propósito — cinza puro ao lado do lime fica
-sujo. Vermelho aparece só como estado semântico (atraso, excluir), nunca
-como acento.
+Os neutros têm viés verde de propósito — cinza puro ao lado do lime fica
+sujo. Vermelho só aparece como estado, nunca como acento.
 
-**Tipografia**: no app nativo, SF Pro **Rounded** (`.fontDesign(.rounded)`) —
-amigável sem ser infantil, e é a fonte do sistema, então não pesa nada. Na
-versão web, **Plus Jakarta Sans**, que tem a mesma temperatura.
+### Tipografia em três vozes
 
-**Forma**: cartões com raio 20, controles 14, botões e chips em cápsula.
-Nada de canto vivo.
+| Voz | App | Web | Onde |
+| --- | --- | --- | --- |
+| display | New York (serifa do sistema) | Instrument Serif | títulos de tela, números grandes |
+| interface | SF Pro | Manrope | linhas de lista, corpo |
+| dados | SF Mono | DM Mono | dinheiro, datas, percentuais, rótulos |
 
-**Movimento**: `easeOut .28s` para mudança de estado; mola com leve overshoot
-(`response .34 / damping .58`) para o "pop" de marcar item; anéis e barras de
-progresso animam o valor. Tudo respeita "reduzir movimento".
+Rótulo de seção é mono em caixa alta, bem espaçado, com um fio que corre até
+a borda — não um título em negrito. Número é sempre mono, para alinhar em
+coluna. Título de tela é serifa grande, e é ela que dá o tom editorial.
 
-Todos os tokens vivem em `AppCheck/Support/Theme.swift` — trocar a identidade
-depois é mexer só nesse arquivo.
+### Forma e movimento
+
+- Cartões com raio 22, controles 14, chips e botões em cápsula.
+- Barra de progresso desenhada como passada de marcador: torta meio grau,
+  cantos irregulares. O anel usa ponta reta, não arredondada.
+- `timingCurve(.2,.7,.3,1)` em mudança de estado; mola com overshoot
+  (`response .36 / damping .55`) no "pop" de marcar item.
+- Na web, a carga da tela tem revelação escalonada e o fundo tem grão e um
+  brilho lime no topo. Tudo respeita "reduzir movimento".
+
+Os tokens vivem em `AppCheck/Support/Theme.swift`, a escala tipográfica em
+`Typography.swift`, e as barras do sistema em `Appearance.swift`. A skill
+`frontend-design` usada para esta direção está em
+`.claude/skills/frontend-design/`.
 
 ## Como abrir
 
