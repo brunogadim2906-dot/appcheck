@@ -8,55 +8,63 @@ App iOS de checklists e lembretes rápidos.
 
 ## Identidade visual (temporária)
 
-Direção: **marca-texto**. Tinta quase preta sobre papel frio, e o lime
-**`#A7F176`** — o verde do rebrand da Affinity — usado como um marcador que
-passa por cima do que importa. Nada de cor chapada em tela inteira: o lime é
-sempre um **bloco**, e o que está escrito em cima dele é escuro. No tema
-escuro o papel vira noite e o lime ganha permissão de ser texto — é a única
-coisa que brilha ali.
+Direção: **sala escura**. Vidro fosco flutuando sobre uma aurora. A regra que
+segura tudo: **o lime é luz, não é tinta**. Ele vaza difuso no fundo e acende
+só o que é acionável — botão principal, ícone de ação, item marcado,
+progresso, foco. Nenhuma superfície da interface é pintada de verde.
+
+### Onde o lime aparece (e só aqui)
+
+| Aceso | Apagado |
+| --- | --- |
+| aurora do fundo (difusa) | cartões, linhas, cabeçalhos |
+| botão principal da tela | botões secundários e "Cancelar" |
+| ícone de ação (`+`, adicionar) | ícones de navegação e chevrons |
+| caixa marcada, com halo | caixa vazia |
+| anel e barra de progresso | trilhos |
+| aba ativa e anel de foco | abas inativas |
+| etiqueta de prazo chegando (só o ícone) | as outras etiquetas |
+
+### Tokens
 
 | Token | Claro | Escuro | Uso |
 | --- | --- | --- | --- |
-| `lime` | `#A7F176` | `#A7F176` | o marcador: blocos, barras, seleção |
-| `onLime` | `#0F150D` | `#0A0E08` | o que se escreve em cima do lime |
-| `limeInk` | `#2E6211` | `#A7F176` | lime como texto e ícone |
-| `limeWash` | `#E8FAD6` | lime 13% | campo em foco |
-| `ground` | `#F1F3EA` | `#0A0E08` | papel |
-| `panel` | `#FFFFFF` | `#121A0F` | cartões e linhas |
-| `ink` | `#0F150D` | `#F0F5EA` | texto |
-| `inkSoft` | `#59634E` | `#9FAC95` | texto secundário |
-| `rule` | `#DCE1D2` | `#232E1E` | fios e trilhos |
-| `danger` | `#C3362A` | `#FF7B69` | atraso e exclusão |
+| `lime` | `#A7F176` | `#A7F176` | a luz |
+| `limeInk` | `#356B14` | `#A7F176` | lime como texto/ícone |
+| `limeWash` | lime 16% | lime 12% | estado ativo, foco |
+| `limeLine` | verde 40% | lime 30% | fio do que está aceso |
+| `ground` | `#F2F3F0` | `#070907` | a sala, atrás da aurora |
+| `panel` | branco 72% | branco 4.8% | vidro |
+| `glassLine` | tinta 7% | branco 9% | borda do vidro |
+| `ink` | `#0D110C` | `#ECEFEA` | texto |
+| `inkSoft` | `#5A625A` | `#959D93` | texto secundário |
+| `danger` | `#BE3225` | `#FF7B69` | atraso e exclusão |
 
-Os neutros têm viés verde de propósito — cinza puro ao lado do lime fica
-sujo. Vermelho só aparece como estado, nunca como acento.
+O vidro real vem de `.ultraThinMaterial` no app e de `backdrop-filter` na web;
+as cores de painel são o apoio por baixo. As barras de navegação e abas são
+transparentes de propósito, para a aurora atravessar.
 
 ### Tipografia em três vozes
 
 | Voz | App | Web | Onde |
 | --- | --- | --- | --- |
-| display | New York (serifa do sistema) | Instrument Serif | títulos de tela, números grandes |
+| display | SF Pro Heavy, tracking apertado | Bricolage Grotesque | títulos de tela, números grandes |
 | interface | SF Pro | Manrope | linhas de lista, corpo |
 | dados | SF Mono | DM Mono | dinheiro, datas, percentuais, rótulos |
 
-Rótulo de seção é mono em caixa alta, bem espaçado, com um fio que corre até
-a borda — não um título em negrito. Número é sempre mono, para alinhar em
-coluna. Título de tela é serifa grande, e é ela que dá o tom editorial.
+### Movimento
 
-### Forma e movimento
+- A aurora **respira** em 8s (16s na web), sem nunca chamar atenção.
+- Alerta de lembrete vencido pulsa o halo em 3,4s.
+- Ícone do estado vazio respira em 4,5s.
+- Marcar item: mola com overshoot e um flash de halo.
+- Entrada de tela com revelação escalonada.
+- Tudo respeita "reduzir movimento" — a aurora congela junto.
 
-- Cartões com raio 22, controles 14, chips e botões em cápsula.
-- Barra de progresso desenhada como passada de marcador: torta meio grau,
-  cantos irregulares. O anel usa ponta reta, não arredondada.
-- `timingCurve(.2,.7,.3,1)` em mudança de estado; mola com overshoot
-  (`response .36 / damping .55`) no "pop" de marcar item.
-- Na web, a carga da tela tem revelação escalonada e o fundo tem grão e um
-  brilho lime no topo. Tudo respeita "reduzir movimento".
-
-Os tokens vivem em `AppCheck/Support/Theme.swift`, a escala tipográfica em
-`Typography.swift`, e as barras do sistema em `Appearance.swift`. A skill
-`frontend-design` usada para esta direção está em
-`.claude/skills/frontend-design/`.
+Tokens em `AppCheck/Support/Theme.swift`, escala tipográfica e utilitários de
+brilho em `Typography.swift`, o fundo em `AuroraBackground.swift` e as barras
+do sistema em `Appearance.swift`. A skill `frontend-design` usada nesta
+direção está em `.claude/skills/frontend-design/`.
 
 ## Como abrir
 

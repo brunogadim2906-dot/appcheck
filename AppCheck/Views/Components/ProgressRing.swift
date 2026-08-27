@@ -1,11 +1,10 @@
 import SwiftUI
 
-/// Anel de progresso. Traço reto nas pontas — o arco é uma fatia cortada,
-/// não uma gotinha.
+/// Anel de progresso: trilho neutro, arco de luz.
 struct ProgressRing: View {
     let progress: Double
     var size: CGFloat = 44
-    var lineWidth: CGFloat = 4
+    var lineWidth: CGFloat = 3.5
     var showsLabel: Bool = true
 
     private var clamped: Double { min(max(progress, 0), 1) }
@@ -16,11 +15,12 @@ struct ProgressRing: View {
                 .stroke(Theme.rule, lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: clamped)
-                .stroke(Theme.lime, style: StrokeStyle(lineWidth: lineWidth, lineCap: .butt))
+                .stroke(Theme.lime, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
+                .shadow(color: Theme.glowSmall, radius: 6)
             if showsLabel {
                 Text("\(Int((clamped * 100).rounded()))")
-                    .font(AppFont.mono(size * 0.27, weight: .medium))
+                    .font(AppFont.mono(size * 0.26, weight: .medium))
                     .foregroundStyle(Theme.ink)
             }
         }
@@ -37,5 +37,6 @@ struct ProgressRing: View {
         ProgressRing(progress: 0.4)
         ProgressRing(progress: 1)
     }
-    .padding()
+    .padding(40)
+    .background(AuroraBackground())
 }

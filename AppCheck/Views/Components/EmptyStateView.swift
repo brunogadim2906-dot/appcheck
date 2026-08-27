@@ -1,8 +1,11 @@
 import SwiftUI
 
-/// Estado vazio com voz editorial: título em serifa grande, apoio curto,
-/// e um único botão em bloco de lime.
+/// Estado vazio: um ponto de luz respirando, título curto e uma única ação
+/// acesa. É o momento em que a marca aparece inteira.
 struct EmptyStateView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var breathing = false
+
     let icon: String
     let title: String
     let message: String
@@ -10,13 +13,20 @@ struct EmptyStateView: View {
     var action: (() -> Void)?
 
     var body: some View {
-        VStack(spacing: 13) {
+        VStack(spacing: 15) {
             Image(systemName: icon)
                 .font(.system(size: 40, weight: .ultraLight))
                 .foregroundStyle(Theme.lime)
+                .shadow(color: Theme.glowLarge, radius: 20)
+                .scaleEffect(breathing ? 1.06 : 1)
+                .opacity(breathing ? 1 : 0.85)
+                .animation(
+                    reduceMotion ? nil : .easeInOut(duration: 4.5).repeatForever(autoreverses: true),
+                    value: breathing
+                )
 
             Text(title)
-                .font(AppFont.display(27))
+                .font(AppFont.display(25))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
 
@@ -24,24 +34,26 @@ struct EmptyStateView: View {
                 .font(AppFont.ui(13.5, weight: .medium))
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
-                .lineSpacing(2)
+                .lineSpacing(3)
 
             if let actionTitle, let action {
                 Button(action: action) {
                     Text(actionTitle.uppercased())
-                        .font(AppFont.mono(11.5, weight: .medium))
-                        .tracking(1.4)
+                        .font(AppFont.mono(11, weight: .medium))
+                        .tracking(1.6)
                         .foregroundStyle(Theme.onLime)
-                        .padding(.horizontal, 26)
-                        .padding(.vertical, 13)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 14)
                         .background(Theme.lime, in: Capsule())
+                        .limeGlow(18, strong: true)
                 }
                 .buttonStyle(PressableStyle())
-                .padding(.top, 6)
+                .padding(.top, 8)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 40)
+        .padding(.vertical, 46)
+        .onAppear { breathing = true }
     }
 }
 
@@ -53,4 +65,5 @@ struct EmptyStateView: View {
         actionTitle: "Nova lista",
         action: {}
     )
+    .background(AuroraBackground())
 }

@@ -107,7 +107,7 @@ struct PersonStatementView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
         .navigationTitle("Lista de gastos")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

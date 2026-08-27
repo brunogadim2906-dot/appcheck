@@ -50,7 +50,7 @@ struct ExpenseGroupsView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
         .navigationTitle("Gastos")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { EditButton() }

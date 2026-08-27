@@ -2,17 +2,17 @@ import SwiftUI
 
 /// A escala tipográfica da identidade, em três vozes:
 ///
-/// - **display** — serifa de alto contraste (New York) nos títulos de tela e
-///   nos números grandes. É o que dá o tom editorial.
+/// - **display** — grotesca pesada, bem apertada, nos títulos de tela e nos
+///   números grandes. É o que segura a composição sem precisar de cor.
 /// - **ui** — a sans do sistema no corpo e nas linhas de lista.
 /// - **mono** — SF Mono em todo número, data e rótulo de seção. Dinheiro e
 ///   porcentagem alinhados em coluna, e rótulo com cara de etiqueta.
 ///
-/// Na versão web as três vozes são Instrument Serif / Manrope / DM Mono.
+/// Na versão web as três vozes são Bricolage Grotesque / Manrope / DM Mono.
 /// Trocar aqui por fontes empacotadas é um passo isolado quando quiser.
 enum AppFont {
-    static func display(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .system(size: size, weight: weight, design: .serif)
+    static func display(_ size: CGFloat, weight: Font.Weight = .heavy) -> Font {
+        .system(size: size, weight: weight, design: .default)
     }
 
     static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
@@ -58,26 +58,6 @@ struct SectionLabel: View {
     }
 }
 
-/// O marcador de texto: um bloco de lime levemente torto por trás do texto.
-struct Highlighted: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .foregroundStyle(Theme.onLime)
-            .padding(.horizontal, 5)
-            .padding(.vertical, 1)
-            .background {
-                RoundedRectangle(cornerRadius: 4, style: .continuous)
-                    .fill(Theme.lime)
-                    .rotationEffect(.degrees(-0.7))
-            }
-    }
-}
-
-extension View {
-    /// Passa o marca-texto por cima.
-    func highlighted() -> some View { modifier(Highlighted()) }
-}
-
 /// Feedback de toque: o controle encolhe enquanto está pressionado.
 struct PressableStyle: ButtonStyle {
     var scale: CGFloat = 0.92
@@ -90,12 +70,29 @@ struct PressableStyle: ButtonStyle {
 }
 
 extension View {
-    /// Troca o fundo cinza padrão da `List` pelo papel da identidade e
-    /// pinta as linhas com o painel da marca.
-    func paperList() -> some View {
+    /// Apaga o fundo cinza da `List` e deixa a aurora aparecer, com as
+    /// linhas em vidro fosco por cima.
+    func glassList() -> some View {
         self
             .scrollContentBackground(.hidden)
-            .background(Theme.ground)
-            .listRowBackground(Theme.panel)
+            .listRowBackground(
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                    .overlay { Theme.panelAlt }
+            )
+            .listRowSeparatorTint(Theme.rule)
+    }
+
+    /// Número grande com a luz da marca por trás.
+    func glowNumber(_ size: CGFloat = 34) -> some View {
+        self
+            .font(AppFont.display(size, weight: .heavy))
+            .foregroundStyle(Theme.ink)
+            .shadow(color: Theme.glowSmall, radius: 18)
+    }
+
+    /// Halo do lime em volta de um controle aceso.
+    func limeGlow(_ radius: CGFloat = 14, strong: Bool = false) -> some View {
+        self.shadow(color: strong ? Theme.glowLarge : Theme.glowSmall, radius: radius, y: 3)
     }
 }

@@ -11,19 +11,21 @@ enum Appearance {
     }
 
     private static func applyNavigationBar() {
+        // Transparente de propósito: a aurora tem que atravessar a barra.
         let appearance = UINavigationBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = Theme.uiGround
+        appearance.configureWithTransparentBackground()
+        appearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterial)
         appearance.shadowColor = .clear
 
         appearance.largeTitleTextAttributes = [
-            .font: serif(size: 40),
+            .font: display(size: 38),
             .foregroundColor: Theme.uiInk,
-            .kern: -1.0
+            .kern: -1.6
         ]
         appearance.titleTextAttributes = [
-            .font: serif(size: 19),
-            .foregroundColor: Theme.uiInk
+            .font: display(size: 18),
+            .foregroundColor: Theme.uiInk,
+            .kern: -0.5
         ]
 
         let button = UIBarButtonItemAppearance(style: .plain)
@@ -42,9 +44,9 @@ enum Appearance {
 
     private static func applyTabBar() {
         let appearance = UITabBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = Theme.uiGround
-        appearance.shadowColor = Theme.uiRule
+        appearance.configureWithTransparentBackground()
+        appearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterial)
+        appearance.shadowColor = .clear
 
         for item in [appearance.stackedLayoutAppearance,
                      appearance.inlineLayoutAppearance,
@@ -67,8 +69,8 @@ enum Appearance {
 
     // MARK: - Fontes do sistema em outros desenhos
 
-    private static func serif(size: CGFloat) -> UIFont {
-        font(size: size, weight: .regular, design: .serif)
+    private static func display(size: CGFloat) -> UIFont {
+        font(size: size, weight: .heavy, design: .default)
     }
 
     private static func mono(size: CGFloat) -> UIFont {

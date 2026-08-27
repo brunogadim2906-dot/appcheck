@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Atalho da criação rápida. Contorno fino quando dorme, bloco de lime
-/// quando é o atalho preferido.
+/// Atalho da criação rápida. Vidro quando dorme; aceso quando é o preferido.
 struct QuickChip: View {
     let label: String
     var icon: String?
@@ -15,19 +14,20 @@ struct QuickChip: View {
                     Image(systemName: icon).font(.system(size: 11, weight: .semibold))
                 }
                 Text(label.uppercased())
-                    .tracking(0.9)
+                    .tracking(1)
             }
-            .font(AppFont.mono(11.5, weight: .medium))
+            .font(AppFont.mono(11, weight: .medium))
             .padding(.horizontal, 15)
             .padding(.vertical, 10)
-            .foregroundStyle(isPreferred ? Theme.onLime : Theme.ink)
+            .foregroundStyle(isPreferred ? Theme.onLime : Theme.inkSoft)
             .background {
                 Capsule()
-                    .fill(isPreferred ? Theme.lime : Color.clear)
+                    .fill(isPreferred ? Theme.lime : Theme.panelAlt)
                     .overlay {
-                        Capsule().strokeBorder(isPreferred ? Color.clear : Theme.rule, lineWidth: 1)
+                        Capsule().strokeBorder(isPreferred ? Color.clear : Theme.glassLine, lineWidth: 1)
                     }
             }
+            .shadow(color: isPreferred ? Theme.glowSmall : .clear, radius: 12, y: 3)
         }
         .buttonStyle(PressableStyle())
     }

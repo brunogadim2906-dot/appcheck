@@ -6,29 +6,33 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
 
     var body: some View {
-        TabView {
-            NavigationStack {
-                HomeView()
-            }
-            .tabItem {
-                Label("Listas", systemImage: "checklist")
-            }
+        ZStack {
+            AuroraBackground()
 
-            NavigationStack {
-                RemindersView()
-            }
-            .tabItem {
-                Label("Lembretes", systemImage: "bell")
-            }
+            TabView {
+                NavigationStack {
+                    HomeView()
+                }
+                .tabItem {
+                    Label("Listas", systemImage: "checklist")
+                }
 
-            NavigationStack {
-                ExpenseGroupsView()
+                NavigationStack {
+                    RemindersView()
+                }
+                .tabItem {
+                    Label("Lembretes", systemImage: "bell")
+                }
+
+                NavigationStack {
+                    ExpenseGroupsView()
+                }
+                .tabItem {
+                    Label("Gastos", systemImage: "dollarsign.circle")
+                }
             }
-            .tabItem {
-                Label("Gastos", systemImage: "dollarsign.circle")
-            }
+            .tint(Theme.limeInk)
         }
-        .tint(Theme.limeInk)
         .task {
             SampleData.seedIfNeeded(in: context)
             await rescheduleReminders()

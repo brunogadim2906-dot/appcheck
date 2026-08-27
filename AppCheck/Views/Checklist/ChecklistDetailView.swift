@@ -59,7 +59,7 @@ struct ChecklistDetailView: View {
             .textCase(nil)
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
         .navigationTitle(checklist.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }

@@ -181,7 +181,7 @@ struct RemindersView: View {
             section("Concluídos", completed)
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
     }
 
     @ViewBuilder

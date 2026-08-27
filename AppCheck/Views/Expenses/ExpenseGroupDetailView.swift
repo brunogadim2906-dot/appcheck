@@ -82,8 +82,7 @@ struct ExpenseGroupDetailView: View {
                         .tracking(1.8)
                         .foregroundStyle(Theme.inkSoft)
                     Text(Money.string(group.totalCents))
-                        .font(AppFont.display(34))
-                        .highlighted()
+                        .glowNumber(36)
                 }
                 .padding(.vertical, 6)
             }
@@ -122,7 +121,7 @@ struct ExpenseGroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
     }
 
     // MARK: - Pessoas
@@ -183,7 +182,7 @@ struct ExpenseGroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
     }
 
     private func personRow(_ person: Person) -> some View {
@@ -197,12 +196,16 @@ struct ExpenseGroupDetailView: View {
                         .fontWeight(.medium)
                     if person.isMe {
                         Text("organizador".uppercased())
-                            .font(AppFont.mono(9.5, weight: .medium))
-                            .tracking(1)
-                            .padding(.horizontal, 8)
+                            .font(AppFont.mono(9, weight: .medium))
+                            .tracking(1.2)
+                            .padding(.horizontal, 9)
                             .padding(.vertical, 3)
-                            .background(Theme.lime, in: Capsule())
-                            .foregroundStyle(Theme.onLime)
+                            .foregroundStyle(Theme.limeInk)
+                            .background {
+                                Capsule()
+                                    .fill(Theme.limeWash)
+                                    .overlay { Capsule().strokeBorder(Theme.limeLine, lineWidth: 1) }
+                            }
                     }
                 }
                 Text(shareDescription(person))
@@ -227,16 +230,13 @@ struct ExpenseGroupDetailView: View {
 
     private func avatar(_ person: Person) -> some View {
         Text(person.initials)
-            .font(AppFont.mono(13, weight: .medium))
-            .foregroundStyle(Theme.onLime)
+            .font(AppFont.mono(12.5, weight: .medium))
+            .foregroundStyle(Theme.ink)
             .frame(width: 42, height: 42)
             .background {
-                UnevenRoundedRectangle(
-                    topLeadingRadius: 16, bottomLeadingRadius: 6,
-                    bottomTrailingRadius: 16, topTrailingRadius: 6,
-                    style: .continuous
-                )
-                .fill(Theme.lime)
+                Circle()
+                    .fill(Theme.panelAlt)
+                    .overlay { Circle().strokeBorder(Theme.glassLine, lineWidth: 1) }
             }
     }
 
@@ -311,7 +311,7 @@ struct ExpenseGroupDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
     }
 
     private func balanceText(_ cents: Int) -> String {

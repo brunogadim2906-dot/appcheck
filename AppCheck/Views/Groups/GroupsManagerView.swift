@@ -83,7 +83,7 @@ struct GroupsManagerView: View {
             .textCase(nil)
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
         .navigationTitle("Grupos")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

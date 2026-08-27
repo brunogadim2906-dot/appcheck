@@ -43,7 +43,7 @@ struct HomeView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .paperList()
+        .glassList()
         .navigationTitle("Minhas listas")
         .navigationBarTitleDisplayMode(.large)
         .toolbar { toolbarContent }

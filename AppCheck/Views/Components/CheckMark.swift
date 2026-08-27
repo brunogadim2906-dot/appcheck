@@ -1,11 +1,10 @@
 import SwiftUI
 
-/// Caixa de marcação da marca: quadrado lime com o traço escuro por cima.
-/// Vazia, fica só o contorno neutro.
+/// A caixa de marcação. Apagada, é só um contorno neutro; marcada, acende.
 struct CheckMark: View {
     let isOn: Bool
     var shape: Shape = .square
-    var size: CGFloat = 26
+    var size: CGFloat = 25
 
     enum Shape { case square, circle }
 
@@ -13,7 +12,8 @@ struct CheckMark: View {
         Image(systemName: symbol)
             .font(.system(size: size, weight: .regular))
             .symbolRenderingMode(isOn ? .palette : .monochrome)
-            .foregroundStyle(isOn ? Theme.onLime : Theme.rule, isOn ? Theme.lime : Theme.rule)
+            .foregroundStyle(isOn ? Theme.onLime : Theme.inkFaint, isOn ? Theme.lime : Theme.inkFaint)
+            .shadow(color: isOn ? Theme.glowSmall : .clear, radius: 9)
             .contentTransition(.symbolEffect(.replace))
             .frame(width: size + 4, height: size + 4)
     }
@@ -35,5 +35,6 @@ struct CheckMark: View {
         CheckMark(isOn: false, shape: .circle)
         CheckMark(isOn: true, shape: .circle)
     }
-    .padding()
+    .padding(40)
+    .background(AuroraBackground())
 }
